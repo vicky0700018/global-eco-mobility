@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons";
 import { btn, Empty, Label, Modal } from "@/components/kit";
-import type { Order } from "@/data/types";
+import type { Customer, Order } from "@/data/types";
 import { fmtDate, inr } from "@/lib/pricing";
 import { BRAND, seo } from "@/lib/seo";
 import { uid, useStore } from "@/store/store";
@@ -34,7 +34,7 @@ function AccountPage() {
   if (!customer) return <div className="wrap py-24"><div className="skeleton mx-auto h-64 max-w-3xl rounded-3xl" aria-label="Loading account" /></div>;
 
   const orders = state.orders.filter((o) => o.customerId === customer.id);
-  const patchCustomer = (fn: (c: typeof customer) => typeof customer) => set((s) => ({ ...s, customers: s.customers.map((c) => (c.id === customer.id ? fn(c) : c)) }));
+  const patchCustomer = (fn: (c: Customer) => Customer) => set((s) => ({ ...s, customers: s.customers.map((c) => (c.id === customer.id ? fn(c) : c)) }));
   const saveProfile = (e: FormEvent) => {
     e.preventDefault();
     if (profile.name.trim().length < 2) return notify("Please enter your name.", "error");
